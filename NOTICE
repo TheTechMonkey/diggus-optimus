@@ -1,0 +1,12 @@
+Diggus Optimus 1.2.0
+
+Diggus Optimus is a modified derivative of Diggus Maximus Reborn:
+https://github.com/qyl27/DiggusMaximus
+
+The original project is Copyright (c) 2019 kyrptonaught and is distributed
+under the MIT License included with this mod. The fork retains the original
+authors in its metadata and adds Diggus Optimus-specific features and modifications.
+
+The exterior-outline rendering algorithm is adapted from LiteMiner:
+https://github.com/iamkaf/liteminer
+Copyright (c) 2024 Kaf, used under the MIT License included as LICENSE_LITEMINER.

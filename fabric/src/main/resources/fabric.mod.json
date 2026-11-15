@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "diggusoptimus",
+  "version": "1.2.0+26.3",
+  "name": "Diggus Optimus",
+  "description": "Server-safe vein mining, configurable shapes, staircases, and live previews.",
+  "authors": [
+    "kyrptonaught",
+    "qyl27",
+    "Diggus Optimus contributors"
+  ],
+  "contact": {
+    "sources": "https://github.com/qyl27/DiggusMaximus"
+  },
+  "license": "MIT",
+  "icon": "assets/diggusoptimus/icon.png",
+  "environment": "*",
+  "mixins": [
+    "diggusoptimus.mixins.json",
+    "diggusoptimus-fabric.mixins.json"
+  ],
+  "entrypoints": {
+    "main": [
+      "net.kyrptonaught.diggusmaximus.fabric.DiggusMaximusFabric"
+    ],
+    "client": [
+      "net.kyrptonaught.diggusmaximus.fabric.DiggusMaximusClientFabric"
+    ],
+    "modmenu": [
+      "net.kyrptonaught.diggusmaximus.fabric.integration.modmenu.ModMenuIntegration"
+    ]
+  },
+  "depends": {
+    "minecraft": "~26.3",
+    "fabricloader": ">=0.18",
+    "fabric-api": "*",
+    "cloth-config": "~26.3"
+  },
+  "breaks": {
+    "diggusmaximus": "*",
+    "liteminer": "*",
+    "liteminer_expanded": "*"
+  },
+  "suggests": {
+    "modmenu": "*"
+  }
+}
