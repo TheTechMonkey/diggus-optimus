@@ -1,6 +1,6 @@
 package net.kyrptonaught.diggusmaximus.client.compat;
 
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import net.fabricmc.loader.api.FabricLoader;
 
 /** Keeps the custom see-through line pipeline compatible with Iris when it is installed. */

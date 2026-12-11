@@ -118,7 +118,7 @@ public final class QuickSettingsScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         extractTransparentBackground(graphics);
         graphics.fill(panelLeft, panelTop, panelLeft + PANEL_WIDTH, panelTop + PANEL_HEIGHT, 0xE0101010);
         graphics.outline(panelLeft, panelTop, PANEL_WIDTH, PANEL_HEIGHT, 0xFF50D0D0);
@@ -126,7 +126,7 @@ public final class QuickSettingsScreen extends Screen {
         graphics.centeredText(font, Component.translatable("quick.diggusoptimus.server_limits",
             DiggusMaximusClient.getServerMaxBlocks(), DiggusMaximusClient.getServerMaxDistance()),
             width / 2, panelTop + 84, 0xFFB8B8B8);
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        super.extractRenderState(graphics);
     }
 
     @Override

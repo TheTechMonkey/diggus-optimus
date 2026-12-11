@@ -1,6 +1,6 @@
 # Diggus Optimus
 
-Diggus Optimus is a standalone Fabric 26.3 fork of Diggus Maximus Reborn. It keeps
+Diggus Optimus is a standalone Fabric 26.4 fork of Diggus Maximus Reborn. It keeps
 Diggus Maximus's original mining behavior and adds a small set of focused
 client and server features.
 

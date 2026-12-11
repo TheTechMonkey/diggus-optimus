@@ -1,5 +1,6 @@
 package net.kyrptonaught.diggusmaximus.client;
 
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
@@ -8,11 +9,11 @@ import com.mojang.renderpearl.api.pipeline.ColorTargetState;
 import com.mojang.renderpearl.api.pipeline.CompareOp;
 import com.mojang.renderpearl.api.pipeline.DepthStencilState;
 import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BindGroupLayouts;
-import net.minecraft.client.renderer.oit.OitPipelineSet;
+import net.minecraft.client.renderer.oit.OitStage;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.client.renderer.rendertype.LayeringTransform;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
@@ -23,6 +24,8 @@ import org.joml.Vector3f;
 
 import net.minecraft.core.BlockPos;
 import java.util.ArrayList;
+import java.util.EnumMap;
+import java.util.Locale;
 import java.util.Collection;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -97,11 +100,25 @@ public final class SelectionHighlightRenderer {
             .build();
         IrisCompat.assignLinesPipeline(pipeline);
 
-        RenderSetup setup = RenderSetup.builder(pipeline)
+        // 26.4 replaced OitPipelineSet with a per-stage pipeline function: no stage means the
+        // normal pipeline, and each OIT stage gets the matching vanilla OIT snippet. Depth
+        // testing stays off in every stage so the lines remain see-through.
+        Map<OitStage, RenderPipeline> oitPipelines = new EnumMap<>(OitStage.class);
+        for (OitStage stage : OitStage.values()) {
+            RenderPipeline.Snippet oitSnippet = switch (stage) {
+                case DEPTH_BOUNDS -> RenderPipelines.OIT_DEPTH_BOUNDS_SNIPPET;
+                case TRANSMITTANCE -> RenderPipelines.OIT_TRANSMITTANCE_SNIPPET;
+                case ACCUMULATE -> RenderPipelines.OIT_ACCUMULATE_SNIPPET;
+            };
+            oitPipelines.put(stage, RenderPipeline.builder(snippet)
+                .withSnippet(oitSnippet)
+                .withDepthStencilState(new DepthStencilState(CompareOp.ALWAYS_PASS, false))
+                .withLocation("diggusoptimus/lines_translucent_no_depth/oit_" + stage.name().toLowerCase(Locale.ROOT))
+                .build());
+        }
+
+        RenderSetup setup = RenderSetup.builder(stage -> stage == null ? pipeline : oitPipelines.get(stage))
             .setLayeringTransform(LayeringTransform.VIEW_OFFSET_Z_LAYERING)
-            .setOitPipelines(OitPipelineSet.builder("diggusoptimus_lines_translucent_no_depth", RenderPipeline.builder(snippet))
-                .withoutDepthTest()
-                .build())
             .createRenderSetup();
         try {
             var create = RenderType.class.getDeclaredMethod("create", String.class, RenderSetup.class);
